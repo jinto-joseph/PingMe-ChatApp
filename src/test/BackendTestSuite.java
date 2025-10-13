@@ -22,7 +22,7 @@ public class BackendTestSuite {
         System.out.println("=".repeat(60));
         
         try {
-            // Initialize services
+            // Initialize services 
             initializeServices();
             
             // Run test phases
