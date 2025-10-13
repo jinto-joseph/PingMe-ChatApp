@@ -15,9 +15,9 @@ import java.util.Properties;
 public class DBConnection {
     
     // Database connection parameters
-    private static final String DEFAULT_URL = "jdbc:postgresql://localhost:5432/pingme";
-    private static final String DEFAULT_USER = "postgres";
-    private static final String DEFAULT_PASSWORD = "your_password";
+    private static final String DEFAULT_URL = "jdbc:postgresql://localhost:5432/pingme_db";
+    private static final String DEFAULT_USER = "pingme_user";
+    private static final String DEFAULT_PASSWORD = "pingme_password";
     private static final String DRIVER_CLASS = "org.postgresql.Driver";
     
     // Connection pool parameters
