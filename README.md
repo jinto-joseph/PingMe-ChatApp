@@ -1,21 +1,227 @@
 # PingMe-ChatApp
-Instant Messaging. Simple. Smart. Secure.
 
-**PingMe** is a Java-based real-time chat application built using **Java Swing**, **JDBC**, and **MySQL**. Designed for private messaging and group chats, PingMe allows users to connect seamlessly in a secure and friendly environment. 
+# 💬 PingMe — Instant Messaging. Simple. Smart. Secure.
 
-### Key Features
-- User **registration** and **login** with secure authentication.
-- **1-to-1 private chats** and **group conversations**.
-- **Friend request system** to connect with others.
-- **Offline message delivery** — messages are stored and delivered when the recipient comes online.
-- **Chat analytics**: track top friends and messaging activity.
-- Optional **ephemeral messages** for temporary chats.
-- Clean **Swing GUI** for an intuitive user experience.
+![Java](https://img.shields.io/badge/Java-17%2B-orange)
+![Swing](https://img.shields.io/badge/Java%20Swing-GUI-blue)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-lightblue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
 
-### Tech Stack
-- **Java Swing** – Frontend GUI
-- **Java JDBC** – Database connectivity
-- **MySQL** – Persistent storage
-- **Sockets (optional)** – Real-time message delivery
+> **PingMe** is a Java-based real-time chat application built using **Java Swing**, **JDBC**, and **PostgreSQL**.  
+> Designed for private and group chats, PingMe allows users to connect seamlessly in a secure and user-friendly environment.
 
-PingMe is perfect as a **placement-ready mini project**, demonstrating **OOP, database integration, GUI design, and networking** in one cohesive system.
+---
+
+## 🧠 Overview
+
+**PingMe** is a modern, lightweight **instant messaging app** that lets users send real-time messages, manage friends, and create group chats.  
+It follows the **MVC (Model–View–Controller)** architecture to ensure clean separation of logic, presentation, and data layers.
+
+### 🔑 Core Highlights
+- 🔐 Secure Login & Registration  
+- 💬 Private & Group Chats  
+- 👥 Friend Request System  
+- 📨 Offline Message Delivery  
+- 🕓 Ephemeral (Self-Destructing) Messages  
+- 📊 Chat Analytics Dashboard  
+- 🧠 Smart, Intuitive UI  
+- 💾 PostgreSQL + JDBC Integration  
+
+---
+
+## 🧩 Architecture Overview
+
+```
+
++-------------------------+
+|      User Interface     |
+|   (Swing GUI - Lukson)  |
++-----------+-------------+
+|
+v
++-----------+-------------+
+| Application Logic (JDBC)|
+|     (Jinto Joseph)      |
++-----------+-------------+
+|
+v
++-----------+-------------+
+|  PostgreSQL Database    |
++-------------------------+
+
+```
+
+---
+
+## ⚙️ Tech Stack
+
+| Layer | Technology |
+| ------ | ----------- |
+| Programming | Java (JDK 17+) |
+| GUI | Java Swing |
+| Database | PostgreSQL |
+| Connectivity | JDBC |
+| Testing | JUnit |
+| Version Control | Git + GitHub |
+| Architecture | MVC Pattern |
+
+---
+
+## 📁 Folder Structure
+
+```
+
+PingMe-ChatApp/
+│
+├── src/
+│   ├── gui/                # Swing UI classes (Login, Chat, etc.)
+│   ├── database/           # JDBC connection & queries
+│   ├── model/              # POJO classes (User, Message, Group)
+│   ├── service/            # Business logic layer
+│   └── main/               # Application entry point
+│
+├── sql/                    # Database schema and sample data
+│   └── schema.sql
+│
+├── assets/                 # Screenshots, icons, and UI resources
+├── docs/                   # Project documentation and reports
+└── README.md
+
+```
+
+---
+
+## 🧮 Database Design
+
+**Tables:**
+- `users`
+- `friends`
+- `messages`
+- `groups`
+- `group_members`
+
+Refer to `sql/schema.sql` for the full schema.
+
+---
+
+## 👨‍💻 Team Roles
+
+| Member | Role | Responsibilities |
+| ------- | ---- | ---------------- |
+| **Jinto Joseph** | Backend Developer & DB Architect | JDBC logic, SQL schema, server integration |
+| **Lukson Akhi Elakattu** | Frontend Developer | Swing GUI, user experience, event handling |
+
+---
+
+## 🌿 Git Collaboration Workflow
+
+```
+
+main
+├── backend-jinto
+├── frontend-lukson
+└── integration
+
+````
+
+### Example Commands
+```bash
+git checkout -b backend-jinto
+git add .
+git commit -m "Added login and registration backend"
+git push origin backend-jinto
+````
+
+---
+
+## 🧭 Setup & Installation
+
+### 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/<your-username>/PingMe-ChatApp.git
+cd PingMe-ChatApp
+```
+
+### 2️⃣ Create Database (PostgreSQL)
+
+```sql
+CREATE DATABASE pingme;
+\c pingme;
+\i sql/schema.sql;
+```
+
+### 3️⃣ Configure JDBC
+
+Edit `DBConnection.java`:
+
+```java
+String url = "jdbc:postgresql://localhost:5432/pingme";
+String user = "postgres";
+String password = "your_password";
+```
+
+### 4️⃣ Compile & Run
+
+```bash
+javac -d bin src/**/*.java
+java -cp bin main.Main
+```
+
+---
+
+## 🖼️ Screenshots
+
+| Screen                  | Preview                                  |
+| ----------------------- | ---------------------------------------- |
+| **Login Page**          | ![Login Screen](assets/login_screen.png) |
+| **Chat Window**         | ![Chat Window](assets/chat_window.png)   |
+| **Analytics Dashboard** | ![Chat Analytics](assets/analytics.png)  |
+
+---
+
+## 📈 Expected Outcome
+
+✅ Secure authentication
+✅ Friend request + chat system
+✅ Message persistence
+✅ Optional auto-delete messages
+✅ Responsive UI
+
+---
+
+## 🚀 Future Enhancements
+
+* 🌐 Real-time chat with WebSockets
+* 📎 File & media sharing
+* 😊 Emoji & reactions
+* 🎙 Voice/Video call support
+* 🤖 AI-based chat summarization
+
+---
+
+## 🏷️ Tagline
+
+> 💬 *PingMe — Talk Freely. Stay Connected.*
+
+---
+
+## 🧾 License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+## 🧑‍🏫 Credits
+
+Developed by
+**Jinto Joseph** and **Lukson**
+💡 *Karunya Institute of Technology & Sciences (2025)*
+
+```
+
+---
+
+Would you like me to generate the **ZIP folder (PingMe-ChatApp)** with the folder structure and this README + SQL file inside, so you can directly upload it to GitHub or open it in IntelliJ?
+```
