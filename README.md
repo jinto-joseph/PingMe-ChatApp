@@ -73,21 +73,49 @@ v
 ```
 
 PingMe-ChatApp/
-│
-├── src/
-│   ├── gui/                # Swing UI classes (Login, Chat, etc.)
-│   ├── database/           # JDBC connection & queries
-│   ├── model/              # POJO classes (User, Message, Group)
-│   ├── service/            # Business logic layer
-│   └── main/               # Application entry point
-│
-├── sql/                    # Database schema and sample data
-│   └── schema.sql
-│
-├── assets/                 # Screenshots, icons, and UI resources
-├── docs/                   # Project documentation and reports
-└── README.md
-
+├── .gitignore              # Prevents unwanted files
+├── LICENSE
+├── README.md
+├── assets/                 # UI resources
+├── docs/                   # Documentation  
+├── lib/                    # JDBC driver
+│   └── postgresql-42.7.4.jar
+├── sql/
+│   └── schema.sql          # Database schema
+└── src/
+    ├── database/           # Backend - Database layer
+    │   ├── DBConnection.java
+    │   ├── DatabaseUtil.java
+    │   ├── UserDAO.java
+    │   ├── MessageDAO.java
+    │   ├── FriendDAO.java
+    │   └── GroupDAO.java
+    ├── model/              # Backend - Data models
+    │   ├── User.java
+    │   ├── Message.java
+    │   ├── Friend.java
+    │   ├── Group.java
+    │   └── GroupMember.java
+    ├── service/            # Backend - Business logic
+    │   ├── AuthService.java
+    │   ├── ChatService.java
+    │   ├── FriendService.java
+    │   └── GroupService.java
+    ├── gui/                # Frontend - Modern UI
+    │   ├── components/
+    │   │   ├── ModernButton.java
+    │   │   └── ModernTextField.java
+    │   ├── LoginPanel.java
+    │   ├── RegisterPanel.java
+    │   ├── MainChatWindow.java
+    │   ├── MainWindow.java
+    │   └── PingMeApp.java   # Main entry point
+    ├── main/               # Utilities
+    │   └── DatabaseConnectionTest.java
+    └── test/               # Essential tests only
+        ├── SimpleIntegrationTest.java
+        ├── FinalBackendTest.java
+        └── ServiceTest.java
 ```
 
 ---
